@@ -20,6 +20,7 @@ import (
 	"github.com/flightzw/kratos-layout/internal/data/model"
 	"github.com/flightzw/kratos-layout/internal/data/query"
 	"github.com/flightzw/kratos-layout/pkg/aip"
+	"github.com/flightzw/kratos-layout/pkg/gormx"
 
 	_ "modernc.org/sqlite"
 )
@@ -51,7 +52,12 @@ func seedTodo(t *testing.T, db *gorm.DB, id int32, name string, deleted bool) *m
 	created := time.Date(2026, 1, int(id), 3, 4, 5, 0, time.UTC)
 	record := &model.Todo{ID: id, Name: name, CreatedAt: gtime.New(created), UpdatedAt: gtime.New(created.Add(time.Hour))}
 	if deleted {
-		record.DeletedAt = gorm.DeletedAt{Time: created.Add(2 * time.Hour), Valid: true}
+		record.DeletedAt = gormx.DeletedAt{
+			DeletedAt: gorm.DeletedAt{
+				Time:  created.Add(2 * time.Hour),
+				Valid: true,
+			},
+		}
 	}
 	if err := db.Create(record).Error; err != nil {
 		t.Fatal(err)

@@ -31,6 +31,7 @@ func newTodo(db *gorm.DB, opts ...gen.DOOption) todo {
 	_todo.Name = field.NewString(tableName, "name")
 	_todo.CreatedAt = field.NewField(tableName, "created_at")
 	_todo.UpdatedAt = field.NewField(tableName, "updated_at")
+	_todo.DeletedID = field.NewInt32(tableName, "deleted_id")
 	_todo.DeletedAt = field.NewField(tableName, "deleted_at")
 
 	_todo.fillFieldMap()
@@ -43,11 +44,12 @@ type todo struct {
 	todoDo todoDo
 
 	ALL       field.Asterisk
-	ID        field.Int32  // 消息会话id
+	ID        field.Int32
 	Name      field.String // 名称
 	CreatedAt field.Field  // 创建时间
 	UpdatedAt field.Field  // 更新时间
-	DeletedAt field.Field  // 更新时间
+	DeletedID field.Int32  // 删除 id
+	DeletedAt field.Field
 
 	fieldMap map[string]field.Expr
 }
@@ -68,6 +70,7 @@ func (t *todo) updateTableName(table string) *todo {
 	t.Name = field.NewString(table, "name")
 	t.CreatedAt = field.NewField(table, "created_at")
 	t.UpdatedAt = field.NewField(table, "updated_at")
+	t.DeletedID = field.NewInt32(table, "deleted_id")
 	t.DeletedAt = field.NewField(table, "deleted_at")
 
 	t.fillFieldMap()
@@ -93,11 +96,12 @@ func (t *todo) GetFieldByName(fieldName string) (field.OrderExpr, bool) {
 }
 
 func (t *todo) fillFieldMap() {
-	t.fieldMap = make(map[string]field.Expr, 5)
+	t.fieldMap = make(map[string]field.Expr, 6)
 	t.fieldMap["id"] = t.ID
 	t.fieldMap["name"] = t.Name
 	t.fieldMap["created_at"] = t.CreatedAt
 	t.fieldMap["updated_at"] = t.UpdatedAt
+	t.fieldMap["deleted_id"] = t.DeletedID
 	t.fieldMap["deleted_at"] = t.DeletedAt
 }
 

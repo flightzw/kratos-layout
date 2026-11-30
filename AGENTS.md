@@ -7,6 +7,13 @@
 [开发规则](.agents/rules/development.md)，其中包含编码风格、错误处理、并发和验证要求。
 分层契约以本文为准。
 
+编写、修改或审查 MySQL 建表与索引定义 SQL 时，必须阅读并遵循
+[SQL DDL 规则](.agents/rules/sql-ddl.md)，首次使用按规则确认表名单复数及软删除约定。
+设计或实现软删除时，遵循该规则中的“软删除与唯一性”约定。
+
+编写或修订服务端技术设计文档（RFC）时，使用
+[backend-rfc 技能](.agents/skills/backend-rfc/SKILL.md)，按需求规模裁剪设计内容。
+
 ## 项目结构
 
 ```text

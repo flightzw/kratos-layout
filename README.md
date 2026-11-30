@@ -84,7 +84,7 @@ KRATOS_DATABASE_SOURCE='app:password@tcp(127.0.0.1:3306)/demo?charset=utf8mb4&pa
 在项目根目录执行：
 
 ```bash
-go run ./cmd/server -conf ./configs
+go run ./cmd/... -conf ./configs
 ```
 
 | 入口 | 默认地址 |
@@ -95,6 +95,8 @@ go run ./cmd/server -conf ./configs
 | OpenAPI JSON | `http://localhost:8000/openapi/spec.json` |
 
 安装开发工具后，可运行 `air` 按 [.air.toml](.air.toml) 配置热重载。
+以上命令默认 `cmd` 下只有一个程序入口，兼容 Kratos CLI 将 `cmd/server` 重命名为项目名。
+多个入口时，启动命令和 Air 构建路径需指定为 `./cmd/<服务名>`。
 
 ## Todo API
 
@@ -161,6 +163,9 @@ export PATH="$(go env GOPATH)/bin:$PATH"
 | `make build` | 构建到 `bin/`，注入 Git 版本信息 |
 | `make docker` | 构建 Docker 镜像，默认名称为 `kratos-layout` |
 | `make help` | 查看命令列表 |
+
+`make build` 将可执行文件输出到 `bin/`，名称与入口目录名一致；模板中为 `bin/server`，
+CLI 创建的 `task-service` 项目中为 `bin/task-service`。
 
 `make all` 不包含 `make errno` 和 `make gormgen`。修改公共错误码后执行 `make errno`；
 修改数据库结构后，先在 [gorm.gen.yaml](gorm.gen.yaml) 中配置对应数据库，再执行 `make gormgen`。
