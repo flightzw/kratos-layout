@@ -9,18 +9,17 @@ import (
 	"gorm.io/gorm"
 
 	"github.com/flightzw/kratos-layout/internal/conf"
-	"github.com/flightzw/kratos-layout/internal/data/query"
 )
 
 // ProviderSet is data providers.
-var ProviderSet = wire.NewSet(NewData, NewTodoRepo)
+var ProviderSet = wire.NewSet(NewData)
 
 type transactionKey struct{}
 
 // Data holds the long-lived storage clients shared by repos.
 type Data struct {
-	db    *gorm.DB
-	query *query.Query
+	db *gorm.DB
+	// query *query.Query
 }
 
 // NewData opens the database client and returns it with a cleanup function.
@@ -44,7 +43,7 @@ func NewData(c *conf.Data) (*Data, func(), error) {
 			log.Error("failed closing the database", "err", err)
 		}
 	}
-	return &Data{db: db, query: query.Use(db)}, cleanup, nil
+	return &Data{db: db /*query: query.Use(db)*/}, cleanup, nil
 }
 
 // Transaction runs h in a transaction shared through its callback context.
@@ -64,9 +63,9 @@ func (d *Data) DB(ctx context.Context) *gorm.DB {
 }
 
 // Query returns the generated query client for the current transaction.
-func (d *Data) Query(ctx context.Context) *query.Query {
-	if tx, ok := ctx.Value(transactionKey{}).(*gorm.DB); ok {
-		return query.Use(tx.WithContext(ctx))
-	}
-	return d.query
-}
+// func (d *Data) Query(ctx context.Context) *query.Query {
+// 	if tx, ok := ctx.Value(transactionKey{}).(*gorm.DB); ok {
+// 		return query.Use(tx.WithContext(ctx))
+// 	}
+// 	return d.query
+// }
