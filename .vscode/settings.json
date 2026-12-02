@@ -1,6 +1,0 @@
-{
-    "go.editorContextMenuCommands": {
-        "fillStruct": true,
-        "removeTags": true
-    }
-}

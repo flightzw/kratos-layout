@@ -1,9 +1,9 @@
 {
   "openapi": "3.0.3",
   "info": {
-    "title": "Todo 服务 API",
-    "description": "提供待办事项的创建、查询、更新和删除接口。",
-    "version": "1.0.0"
+    "title": "TodoService API",
+    "description": "Todo Service",
+    "version": "0.0.1"
   },
   "paths": {
     "/service/v1/todos": {

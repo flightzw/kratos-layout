@@ -25,6 +25,7 @@ import (
 
 // wireApp init kratos application.
 func wireApp(confServer *conf.Server, confData *conf.Data, logger *slog.Logger) (*kratos.App, func(), error) {
+	grpcServer := server.NewGRPCServer(confServer, logger)
 	dataData, cleanup, err := data.NewData(confData)
 	if err != nil {
 		return nil, nil, err
@@ -36,7 +37,6 @@ func wireApp(confServer *conf.Server, confData *conf.Data, logger *slog.Logger) 
 		cleanup()
 		return nil, nil, err
 	}
-	grpcServer := server.NewGRPCServer(confServer, todoService, logger)
 	httpServer := server.NewHTTPServer(confServer, todoService, logger)
 	app := newApp(logger, grpcServer, httpServer)
 	return app, func() {
